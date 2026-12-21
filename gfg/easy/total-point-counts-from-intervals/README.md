@@ -28,26 +28,27 @@ Interval [1, 3, 3] updates the counts to [2, 5, 5, 3].
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0.16 s  
+**Runtime:** 0.15 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-21T18:32:42.038Z  
+**Submitted:** 2026-12-21T19:36:24.208Z  
 
 ```cpp
 class Solution {
   public:
     vector<int> pointCounts(int n, vector<vector<int>>& intervals) {
-        vector<int> res(n + 1, 0);
+        vector<int> diff(n + 1, 0);
 
         for (const auto& it : intervals) {
-            res[it[0]] += it[2];
-            res[it[1] + 1] -= it[2];
+            diff[it[0]] += it[2];
+            diff[it[1] + 1] -= it[2];
         }
 
-        for (int i = 1; i < n; i++)
-            res[i] += res[i - 1];
+        for (int i = 1; i < n; i++) {
+            diff[i] += diff[i - 1];
+        }
 
-        res.pop_back();
-        return res;
+        diff.pop_back();
+        return diff;
     }
 };
 ```
